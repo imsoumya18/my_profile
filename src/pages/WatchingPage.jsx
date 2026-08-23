@@ -260,7 +260,7 @@ function FilmstripReel({ titles }) {
 
 export default function WatchingPage() {
   const { watching } = useProfile()
-  const { title, type, progress, url, poster } = watching.nowWatching
+  const { title, type, language, progress, url, poster } = watching.nowWatching
   const NowWatchingWrapper = url ? 'a' : 'div'
   const wrapperProps = url ? { href: url, target: '_blank', rel: 'noreferrer' } : {}
   const thumbnail = (poster && (posters[poster] || poster)) || youtubeThumbnail(url)
@@ -320,6 +320,13 @@ export default function WatchingPage() {
                       <span className="font-mono uppercase" style={{ fontSize: '9px', letterSpacing: '0.08em', color: '#a3947a' }}>
                         {type}
                       </span>
+                      {language && (
+                        <span className="font-mono uppercase px-1.5 py-0.5" style={{
+                          fontSize: '8px', letterSpacing: '0.08em', color: '#d6870f', border: '1px solid #d6870f',
+                        }}>
+                          {language}
+                        </span>
+                      )}
                     </div>
                     <h3 className="font-note text-xl leading-snug mb-1" style={{ color: '#fdf9f0' }}>{title}</h3>
                     {progress && <p className="font-mono text-xs" style={{ color: '#a3947a' }}>{progress}</p>}
