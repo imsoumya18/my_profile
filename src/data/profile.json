@@ -577,12 +577,12 @@
   "watching": {
     "tagline": "Movies, shows, documentaries, and the occasional YouTube rabbit hole. Logged here in the order the reel actually ran.",
     "nowWatching": {
-      "title": "Awarapan",
-      "type": "Movie",
-      "language": "Hindi",
-      "poster": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p171652_p_v8_aa.jpg"
+      "title": "",
+      "type": "",
+      "poster": ""
     },
     "titles": [
+      { "title": "Awarapan", "type": "Movie", "language": "Hindi", "watched": "Aug 2026", "poster": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p171652_p_v8_aa.jpg" },
       { "title": "Antaheen", "type": "Movie", "language": "Bengali", "watched": "Aug 2026", "poster": "https://upload.wikimedia.org/wikipedia/en/7/7b/Antaheen.jpg" },
       { "title": "Keu Bole Biplobi, Keu Bole Dakat", "type": "Movie", "language": "Bengali", "watched": "Aug 2026", "poster": "https://image.tmdb.org/t/p/original/vT3VllVhSFw2D7t2M91WmM7Dsqc.jpg" },
       { "title": "American Manhunt: Osama Bin Laden", "type": "Documentary", "watched": "Aug 2026", "poster": "https://resizing.flixster.com/ligaBznkN6JXPN3C6p0h_dI5XMM=/fit-in/705x460/v2/https://resizing.flixster.com/t2Y_NYOP0OeWbbiHf-eJCCb_ajg=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvNDQ2ZGZmZGUtYTRkOS00YTg3LTk2ODgtOGNjOTRmYWU1ZGRiLmpwZw==" },
