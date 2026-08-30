@@ -131,7 +131,18 @@ function TrekCard({ trek, isDone, isPlanned, tilt }) {
             {trek.location}
           </p>
         </div>
-        <StatusBadge status={trek.status} plannedDate={trek.plannedDate} completedDate={trek.completedDate} />
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <StatusBadge status={trek.status} plannedDate={trek.plannedDate} completedDate={trek.completedDate} />
+          {trek.tentative && (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-full font-mono text-xs font-bold"
+              style={{ border: '1.5px dashed #d6342a', color: '#d6342a' }}
+              title="Not confirmed yet"
+            >
+              ? probably
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Description */}
@@ -249,6 +260,7 @@ export default function TreksPage() {
   const doneTreks = allTreks.filter((t) => t.status === 'done')
   const doneCount = doneTreks.length
   const nextTrek = allTreks.find((t) => t.status === 'planned')
+    || allTreks.find((t) => t.status === 'future' && t.tentative)
   const doneMaxAltTrek = doneTreks.length
     ? doneTreks.reduce((a, b) => (b.altitude > a.altitude ? b : a))
     : null
@@ -304,7 +316,8 @@ export default function TreksPage() {
                 },
                 {
                   n: nextTrek ? nextTrek.name : '—',
-                  sub: nextTrek?.plannedDate,
+                  sub: nextTrek ? (nextTrek.plannedDate || (nextTrek.tentative ? 'not confirmed yet' : null)) : null,
+                  tentative: nextTrek?.tentative,
                   small: true,
                   l: 'Next Up', rot: -1,
                 },
@@ -318,8 +331,17 @@ export default function TreksPage() {
                     background: 'radial-gradient(circle at 35% 30%, #f0a840, #a85e12 70%)',
                     boxShadow: '0 2px 3px rgba(36,28,16,0.2)',
                   }} />
-                  <div className={`hand mb-1 ${s.small ? 'text-2xl' : 'text-4xl'}`} style={{ color: '#241c10' }}>{s.n}</div>
-                  {s.sub && <div className="note" style={{ color: '#a85e12', fontSize: '14px' }}>{s.sub}</div>}
+                  <div className={`hand mb-1 ${s.small ? 'text-2xl' : 'text-4xl'}`} style={{ color: '#241c10' }}>
+                    {s.n}
+                    {s.tentative && (
+                      <span style={{ color: '#d6342a', marginLeft: 3, fontWeight: 700 }}>?</span>
+                    )}
+                  </div>
+                  {s.sub && (
+                    <div className="note" style={{ color: s.tentative ? '#d6342a' : '#a85e12', fontSize: '14px' }}>
+                      {s.tentative ? '? ' : ''}{s.sub}
+                    </div>
+                  )}
                   <div className="label mt-1">{s.l}</div>
                 </div>
               ))}

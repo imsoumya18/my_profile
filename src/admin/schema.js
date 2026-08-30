@@ -10,6 +10,7 @@
 const trekItemSchema = [
   { key: 'name', label: 'Name', type: 'text' },
   { key: 'status', label: 'Status', type: 'select', options: ['done', 'future', 'planned'] },
+  { key: 'tentative', label: 'Tentative (not confirmed yet)', type: 'boolean' },
   { key: 'difficultyScore', label: 'Difficulty score (1-10)', type: 'number' },
   { key: 'altitude', label: 'Altitude (m)', type: 'number' },
   { key: 'altitudeFt', label: 'Altitude (ft)', type: 'number' },

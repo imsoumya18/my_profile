@@ -476,6 +476,16 @@
         "altitudeFt": 13800
       },
       {
+        "name": "Kuari Pass",
+        "status": "future",
+        "tentative": true,
+        "difficultyScore": 4,
+        "altitude": 3860,
+        "location": "Uttarakhand, India",
+        "description": "The old 'Curzon Trail' — Nanda Devi views without full expedition commitment. Still not locked in.",
+        "altitudeFt": 12664
+      },
+      {
         "name": "Chadar Trek",
         "status": "future",
         "difficultyScore": 6,
