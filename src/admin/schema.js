@@ -239,7 +239,11 @@ export const SECTIONS = [
     kind: 'object',
     fields: [
       { key: 'tagline', label: 'Tagline', type: 'textarea' },
-      { key: 'nowWatching', label: 'Now watching', type: 'object', fields: watchingTitleSchema },
+      {
+        key: 'nowWatching', label: 'Now watching', type: 'array',
+        itemLabel: (item) => item.title || 'Title',
+        itemSchema: watchingTitleSchema,
+      },
       {
         key: 'titles', label: 'Titles', type: 'array',
         itemLabel: (item) => item.title || 'Title',

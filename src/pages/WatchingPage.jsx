@@ -258,12 +258,58 @@ function FilmstripReel({ titles }) {
   )
 }
 
-export default function WatchingPage() {
-  const { watching } = useProfile()
-  const { title, type, language, progress, url, poster } = watching.nowWatching
+// One "now watching" frame — there can be more than one of these pinned up
+// at once (a movie and a podcast episode, say), so this is a reusable card
+// rather than a single hardcoded block.
+function NowWatchingCard({ item, rotate }) {
+  const { title, type, language, progress, url, poster } = item
   const NowWatchingWrapper = url ? 'a' : 'div'
   const wrapperProps = url ? { href: url, target: '_blank', rel: 'noreferrer' } : {}
   const thumbnail = (poster && (posters[poster] || poster)) || youtubeThumbnail(url)
+
+  return (
+    <div className="relative" style={{ width: 'min(240px, 60vw)', transform: `rotate(${rotate}deg)` }}>
+      <NowWatchingWrapper {...wrapperProps} style={{ display: 'block', background: '#241c10', border: '3px solid #241c10', boxShadow: '0 22px 45px rgba(36,28,16,0.25), 0 3px 6px rgba(36,28,16,0.15)' }}>
+        <div style={{ height: 6, backgroundImage: 'repeating-linear-gradient(to right, #fdf9f0 0 7px, transparent 7px 17px)', opacity: 0.7 }} />
+        <div className="relative flex items-center justify-center" style={{
+          aspectRatio: '16 / 10', background: thumbnail ? `#3a2f1f url(${thumbnail}) center/cover` : '#3a2f1f',
+        }}>
+          {thumbnail && <div className="absolute inset-0" style={{ background: 'rgba(36,28,16,0.25)' }} />}
+          <div className="relative rounded-full flex items-center justify-center" style={{ width: 44, height: 44, background: 'rgba(253,249,240,0.15)' }}>
+            <Play size={18} fill="#fdf9f0" style={{ color: '#fdf9f0' }} />
+          </div>
+        </div>
+        <div style={{ height: 6, backgroundImage: 'repeating-linear-gradient(to right, #fdf9f0 0 7px, transparent 7px 17px)', opacity: 0.7 }} />
+        <div className="px-4 py-3.5">
+          <div className="flex items-center gap-1.5 mb-2 flex-wrap">
+            <span className="font-mono uppercase inline-block px-2 py-0.5 rounded-sm"
+              style={{ fontSize: '9px', letterSpacing: '0.08em', color: '#241c10', background: '#d6870f' }}>
+              Now Watching
+            </span>
+            <span className="font-mono uppercase" style={{ fontSize: '9px', letterSpacing: '0.08em', color: '#a3947a' }}>
+              {type}
+            </span>
+            {language && (
+              <span className="font-mono uppercase px-1.5 py-0.5" style={{
+                fontSize: '8px', letterSpacing: '0.08em', color: '#d6870f', border: '1px solid #d6870f',
+              }}>
+                {language}
+              </span>
+            )}
+          </div>
+          <h3 className="font-note text-lg leading-snug mb-1" style={{ color: '#fdf9f0' }}>{title}</h3>
+          {progress && <p className="font-mono text-xs" style={{ color: '#a3947a' }}>{progress}</p>}
+        </div>
+      </NowWatchingWrapper>
+    </div>
+  )
+}
+
+const CARD_ROTATIONS = [-2, 2.5, -1.5, 2, -2.5]
+
+export default function WatchingPage() {
+  const { watching } = useProfile()
+  const nowWatchingList = (watching.nowWatching || []).filter((item) => item.title)
 
   return (
     <div className="min-h-screen" style={{ background: '#fdf9f0' }}>
@@ -294,45 +340,18 @@ export default function WatchingPage() {
             </p>
           </div>
 
-          {/* Now watching — a paused frame, projector still running. When
-              nothing's set, the frame stays but shows an empty-reel state
-              instead of a blank title/type. */}
+          {/* Now watching — one or more paused frames, projector still
+              running. When nothing's set, a single frame shows an
+              empty-reel state instead of a blank title/type. */}
           <div className="w-full lg:w-auto flex justify-center lg:justify-end lg:flex-shrink-0">
-            <div className="relative" style={{ width: 'min(280px, 70vw)', transform: 'rotate(-2deg)' }}>
-              {title ? (
-                <NowWatchingWrapper {...wrapperProps} style={{ display: 'block', background: '#241c10', border: '3px solid #241c10', boxShadow: '0 22px 45px rgba(36,28,16,0.25), 0 3px 6px rgba(36,28,16,0.15)' }}>
-                  <div style={{ height: 6, backgroundImage: 'repeating-linear-gradient(to right, #fdf9f0 0 7px, transparent 7px 17px)', opacity: 0.7 }} />
-                  <div className="relative flex items-center justify-center" style={{
-                    aspectRatio: '16 / 10', background: thumbnail ? `#3a2f1f url(${thumbnail}) center/cover` : '#3a2f1f',
-                  }}>
-                    {thumbnail && <div className="absolute inset-0" style={{ background: 'rgba(36,28,16,0.25)' }} />}
-                    <div className="relative rounded-full flex items-center justify-center" style={{ width: 52, height: 52, background: 'rgba(253,249,240,0.15)' }}>
-                      <Play size={22} fill="#fdf9f0" style={{ color: '#fdf9f0' }} />
-                    </div>
-                  </div>
-                  <div style={{ height: 6, backgroundImage: 'repeating-linear-gradient(to right, #fdf9f0 0 7px, transparent 7px 17px)', opacity: 0.7 }} />
-                  <div className="px-5 py-4">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="font-mono uppercase inline-block px-2 py-0.5 rounded-sm"
-                        style={{ fontSize: '9px', letterSpacing: '0.08em', color: '#241c10', background: '#d6870f' }}>
-                        Now Watching
-                      </span>
-                      <span className="font-mono uppercase" style={{ fontSize: '9px', letterSpacing: '0.08em', color: '#a3947a' }}>
-                        {type}
-                      </span>
-                      {language && (
-                        <span className="font-mono uppercase px-1.5 py-0.5" style={{
-                          fontSize: '8px', letterSpacing: '0.08em', color: '#d6870f', border: '1px solid #d6870f',
-                        }}>
-                          {language}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="font-note text-xl leading-snug mb-1" style={{ color: '#fdf9f0' }}>{title}</h3>
-                    {progress && <p className="font-mono text-xs" style={{ color: '#a3947a' }}>{progress}</p>}
-                  </div>
-                </NowWatchingWrapper>
-              ) : (
+            {nowWatchingList.length > 0 ? (
+              <div className="flex flex-wrap justify-center lg:justify-end gap-6">
+                {nowWatchingList.map((item, i) => (
+                  <NowWatchingCard key={item.title} item={item} rotate={CARD_ROTATIONS[i % CARD_ROTATIONS.length]} />
+                ))}
+              </div>
+            ) : (
+              <div className="relative" style={{ width: 'min(280px, 70vw)', transform: 'rotate(-2deg)' }}>
                 <div style={{ display: 'block', background: '#241c10', border: '3px solid #241c10', boxShadow: '0 22px 45px rgba(36,28,16,0.25), 0 3px 6px rgba(36,28,16,0.15)' }}>
                   <div style={{ height: 6, backgroundImage: 'repeating-linear-gradient(to right, #fdf9f0 0 7px, transparent 7px 17px)', opacity: 0.7 }} />
                   <div className="relative flex items-center justify-center" style={{ aspectRatio: '16 / 10', background: '#3a2f1f' }}>
@@ -347,8 +366,8 @@ export default function WatchingPage() {
                     <h3 className="font-note text-xl leading-snug" style={{ color: '#a3947a' }}>Nothing queued</h3>
                   </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </motion.div>
       </section>
