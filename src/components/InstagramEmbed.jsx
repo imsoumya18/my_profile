@@ -17,7 +17,7 @@ function loadInstagramScript() {
 
 // Renders Instagram's official oEmbed blockquote and asks embed.js to hydrate
 // it into an iframe. Only kicks off once the card scrolls near the viewport,
-// and stays hidden behind a paper-toned skeleton until an iframe actually
+// and stays hidden behind a themed skeleton until an iframe actually
 // lands — embed.js processing is async (it fetches oEmbed data), so "script
 // loaded" and "post rendered" are different moments.
 export default function InstagramEmbed({ url }) {
@@ -44,10 +44,10 @@ export default function InstagramEmbed({ url }) {
     <div ref={wrapRef} className="relative" style={{ minHeight: loaded ? undefined : 420 }}>
       {!loaded && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 animate-pulse"
-          style={{ background: '#f6efdd', border: '1px solid #e6dabd' }}>
-          <div className="w-10 h-10 rounded-full" style={{ background: '#e6dabd' }} />
-          <div className="w-2/3 h-3 rounded-full" style={{ background: '#e6dabd' }} />
-          <div className="note" style={{ color: '#a85e12', fontSize: '14px' }}>loading the frame…</div>
+          style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 6 }}>
+          <div className="w-10 h-10 rounded-full" style={{ background: 'var(--line)' }} />
+          <div className="w-2/3 h-3 rounded-full" style={{ background: 'var(--line)' }} />
+          <div style={{ color: 'var(--muted)', fontSize: '13px', fontFamily: 'var(--mono)' }}>loading the frame…</div>
         </div>
       )}
       <blockquote

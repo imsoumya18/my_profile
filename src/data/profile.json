@@ -42,7 +42,7 @@
       "l": "LeetCode"
     },
     {
-      "n": "4",
+      "n": "9",
       "l": "OSS Merged PRs"
     },
     {
@@ -78,8 +78,8 @@
       {
         "icon": "GitBranch",
         "label": "Open Source",
-        "value": "Ivy (14.2k★) · DuckDuckGo (1.5k★)",
-        "sub": "4 merged pull requests"
+        "value": "GitNexus (49k★) · Ivy (14.2k★) · DuckDuckGo (1.5k★)",
+        "sub": "9 merged pull requests"
       }
     ]
   },
@@ -267,14 +267,39 @@
   },
   "projects": [
     {
+      "title": "Frameseek",
+      "date": "Nov 2026",
+      "icon": "Video",
+      "description": "A fully local multimodal RAG system that answers questions about what is said or shown in a YouTube video, in Bengali, Hindi and English.",
+      "details": [
+        "Indexes speech (Whisper), Qwen3-VL keyframe captions and SigLIP2 + multilingual-e5 embeddings in LanceDB; z-score fusion lifted top-3 retrieval from 71% to 86%",
+        "Look-zoom-verify agent loop (grounding-box crops, quote checks against speech and screen) that abstains on weak evidence",
+        "98% accuracy on answered questions at 80% coverage"
+      ],
+      "tags": [
+        "Qwen3-VL",
+        "Ollama",
+        "LanceDB",
+        "PyTorch",
+        "Whisper",
+        "SigLIP2",
+        "Gradio"
+      ],
+      "metric": {
+        "value": "98%",
+        "label": "accuracy on answered questions"
+      },
+      "githubUrl": "https://github.com/imsoumya18/frameseek"
+    },
+    {
       "title": "Audio Deepfake Detector",
       "date": "June 2026",
       "icon": "Mic2",
-      "description": "A production-ready audio deepfake detection system that outperforms published baselines on the ASVspoof 2019 benchmark, with real-time inference and Grad-CAM visualizations.",
+      "description": "Speech countermeasures trained and evaluated on the ASVspoof 2019 benchmark, served as a FastAPI + Gradio app on Hugging Face Spaces.",
       "details": [
-        "LCNN + RawNet2 ensemble achieving 7.07% EER vs 8.09% published baseline",
-        "Grad-CAM heatmaps for model interpretability & spectrogram visualization",
-        "FastAPI backend + Gradio frontend deployed on Hugging Face Spaces"
+        "Trained LCNN and RawNet2 on a mel-spectrogram pipeline with augmentation",
+        "LCNN reached 7.07% EER vs the 8.09% baseline with score fusion",
+        "Grad-CAM diagnosed a generalization failure on unseen neural-codec attacks (36.8% EER)"
       ],
       "tags": [
         "PyTorch",
@@ -331,7 +356,7 @@
         "icon": "BarChart2"
       },
       {
-        "value": 4,
+        "value": 9,
         "suffix": "",
         "label": "OSS Merged PRs",
         "icon": "GitMerge"
@@ -357,10 +382,10 @@
         "description": "Achieved State Rank 223 in NTSE Stage-I in West Bengal, competing among thousands of students statewide."
       },
       {
-        "year": "2023–24",
+        "year": "2023–26",
         "icon": "Github",
         "title": "Open Source Contributor",
-        "description": "4 merged PRs to Ivy (14.2k★) and DuckDuckGo Privacy Extension (1.5k★), implementing cross-framework tensor ops and UI fixes."
+        "description": "9 merged PRs across GitNexus (49k★), Ivy (14.2k★), DuckDuckGo Privacy Extension (1.5k★) and a LeetCode formatter extension — from cross-framework tensor ops to CI and test fixes."
       }
     ]
   },
