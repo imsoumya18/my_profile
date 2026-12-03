@@ -5,6 +5,8 @@ import { R, Section, Count, useTyped, Caret, ZshShell, Footer } from '../compone
 import portrait from '../assets/images/passport-photo.jpg'
 import Face3D from '../components/Face3D'
 import GhostFace from '../components/GhostFace'
+import OpenSource, { OSS_CSS, usePRs } from '../components/OpenSource'
+import { useLiveStat } from '../components/useLiveStat'
 
 // Home page — the classic portfolio sections (hero, about, work, skills,
 // projects, milestones, contact) rendered as a zsh session with a
@@ -14,7 +16,7 @@ import GhostFace from '../components/GhostFace'
 
 const TABS = [
   ['whoami', 'whoami'], ['about', 'about'], ['work', 'work'], ['skills', 'skills'],
-  ['projects', 'projects'], ['milestones', 'milestones'], ['contact', 'contact'],
+  ['projects', 'projects'], ['opensource', 'oss'], ['milestones', 'milestones'], ['contact', 'contact'],
 ]
 
 function hash7(str) {
@@ -285,6 +287,7 @@ function Milestones({ achievements }) {
             <div className="z-mono z-accent z-tiny">✓ {slug(s.label)}</div>
             <div className="z-bench-v"><Count to={s.value} suffix={s.suffix} /></div>
             <div className="z-bench-t">{s.label}</div>
+            {s.sub && <div className="z-mono z-muted z-tiny z-bench-sub">{s.sub}</div>}
           </R>
         ))}
       </div>
@@ -325,8 +328,61 @@ function Contact({ contact }) {
 
 /* ───────────────────────── page ───────────────────────── */
 
+// Every "merged PRs" number on the page follows the live open-source data
+// (same 12-hourly GitHub sync as the Open Source section), so the counts
+// never go stale; the admin-edited values are only the fallback.
+function withLivePRCounts(p, prs) {
+  if (!prs) return p
+  const merged = prs.filter((x) => x.state === 'merged').length
+  const open = prs.length - merged
+  const isPR = (label) => /merged prs/i.test(label || '')
+  return {
+    ...p,
+    heroStats: p.heroStats.map((s) => (isPR(s.l) ? { ...s, n: String(merged) } : s)),
+    about: {
+      ...p.about,
+      facts: p.about.facts.map((f) => (f.label === 'Open Source'
+        ? { ...f, sub: `${merged} merged · ${open} in review` } : f)),
+    },
+    achievements: {
+      ...p.achievements,
+      stats: p.achievements.stats.map((s) => (isPR(s.label) ? { ...s, value: merged } : s)),
+      awards: p.achievements.awards.map((a) => ({
+        ...a, description: a.description.replace(/\b\d+ merged PRs\b/, `${merged} merged PRs`),
+      })),
+    },
+  }
+}
+
+// Same idea for the coding-practice counts: LeetCode and GeeksforGeeks
+// solved totals (with a difficulty breakdown) come live from the 12-hourly
+// sync when available.
+const GFG_ORDER = ['school', 'basic', 'easy', 'medium', 'hard']
+function withLivePractice(p, lc, gfg) {
+  const isLC = (label) => /leetcode/i.test(label || '')
+  const isGfG = (label) => /geeks\s*for\s*geeks|gfg/i.test(label || '')
+  const gfgSub = gfg?.byDifficulty
+    ? GFG_ORDER.filter((d) => gfg.byDifficulty[d]).map((d) => `${gfg.byDifficulty[d]} ${d}`).join(' · ')
+    : undefined
+  return {
+    ...p,
+    heroStats: p.heroStats.map((s) => (lc && isLC(s.l) ? { ...s, n: String(lc.solved) } : s)),
+    achievements: {
+      ...p.achievements,
+      stats: p.achievements.stats.map((s) => {
+        if (lc && isLC(s.label)) return { ...s, value: lc.solved, suffix: '', sub: `${lc.easy} easy · ${lc.medium} medium · ${lc.hard} hard` }
+        if (gfg && isGfG(s.label)) return { ...s, value: gfg.solved, suffix: '', sub: gfgSub }
+        return s
+      }),
+    },
+  }
+}
+
 export default function TerminalPage() {
-  const p = useProfile()
+  const prs = usePRs()
+  const lc = useLiveStat('leetcode')
+  const gfg = useLiveStat('gfg')
+  const p = withLivePractice(withLivePRCounts(useProfile(), prs), lc, gfg)
   const [active, setActive] = useState('whoami')
 
   useEffect(() => {
@@ -343,6 +399,7 @@ export default function TerminalPage() {
 
   return (
     <ZshShell
+      extraCss={OSS_CSS}
       tabs={TABS}
       active={active}
       background={(dark) => (
@@ -369,10 +426,13 @@ export default function TerminalPage() {
         <Section id="projects" num="04" cmd="ls -la ~/projects" title="Projects">
           <Projects projects={p.projects} />
         </Section>
-        <Section id="milestones" num="05" cmd="git tag --list milestones" title="Milestones">
+        <Section id="opensource" num="05" cmd="gh search prs --author @me" title="Open Source">
+          <OpenSource />
+        </Section>
+        <Section id="milestones" num="06" cmd="git tag --list milestones" title="Milestones">
           <Milestones achievements={p.achievements} />
         </Section>
-        <Section id="contact" num="06" cmd="git checkout -b collab">
+        <Section id="contact" num="07" cmd="git checkout -b collab">
           <Contact contact={p.contact} />
         </Section>
       </main>
