@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react'
 
 // Background: a layered neural network floating in 3D, drawn on a plain 2D
-// canvas (no three.js). It sways slowly about its vertical axis (never far
-// enough to stack the layers on top of each other), and every
+// canvas (no three.js). It revolves slowly about its vertical axis, and every
 // couple of seconds a forward pass ripples from the input layer to the
 // output — signals travel along the strongest edges and light up the nodes
-// they reach. Scrolling turns it a little further and quickens the passes.
+// they reach. Motion is purely time-based; scrolling doesn't affect it.
 // Paused while the tab is hidden; a single still frame for reduced motion.
 
 const LAYERS = [4, 7, 9, 7, 3]
@@ -54,7 +53,7 @@ export default function NeuralBackground({ dark = true, className }) {
     const ctx = cv.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const { nodes, edges } = build()
-    let W = 0, H = 0, dpr = 1, raf = 0, last = performance.now(), t = 0, yaw = 0
+    let W = 0, H = 0, dpr = 1, raf = 0, last = performance.now(), t = 0, yaw
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -66,11 +65,8 @@ export default function NeuralBackground({ dark = true, className }) {
 
     const draw = (dt) => {
       t += dt
-      const scrollMax = Math.max(1, document.documentElement.scrollHeight - innerHeight)
-      const prog = scrollY / scrollMax
-      // Slow sway, plus a little extra turn tied to scroll position.
-      const targetYaw = Math.sin(t * 0.13) * 0.55 + (prog - 0.5) * 0.7
-      yaw += (targetYaw - yaw) * 0.05
+      // A slow, steady revolution (~50 s per turn), independent of scroll.
+      yaw = t * 0.125
       const pitch = 0.22 + Math.sin(t * 0.17) * 0.07
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
       const scale = Math.min(W, H * 1.6) * 0.13
@@ -89,10 +85,10 @@ export default function NeuralBackground({ dark = true, className }) {
         n.f = f
       }
 
-      // Forward pass position, in layers (0 = input). Faster while scrolled.
+      // Forward pass position, in layers (0 = input).
       const passLen = (LAYERS.length - 1) / PASS_SPEED
       const cycle = PASS_EVERY + passLen
-      const phase = (t * (1 + prog * 0.8)) % cycle
+      const phase = t % cycle
       const front = phase / passLen * (LAYERS.length - 1) // > layers-1 means idle
 
       const isDark = darkRef.current
