@@ -144,7 +144,10 @@ export function Footer({ note }) {
 }
 
 // Page frame: theme root + stylesheet + background scatter + status bar.
-export function ZshShell({ children, tabs, active, current, scatter, extraCss = '', background }) {
+export function ZshShell({ children, tabs, active, current, scatter, extraCss = '', background, title }) {
+  useEffect(() => {
+    document.title = title ? `${title} · Soumyadeep Biswas` : 'Soumyadeep Biswas — Machine Learning Engineer'
+  }, [title])
   return (
     <div className="z-root z-dark">
       <style>{ZSH_CSS + SCATTER_CSS + extraCss}</style>

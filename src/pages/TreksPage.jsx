@@ -125,7 +125,7 @@ export default function TreksPage() {
   ]
 
   return (
-    <ZshShell current="/treks" scatter={SCATTER}>
+    <ZshShell title="Treks" current="/treks" scatter={SCATTER}>
       <PageHero
         cmd="cd ~/treks"
         title={<>Higher <span className="z-accent">Ground</span></>}

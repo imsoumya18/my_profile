@@ -27,7 +27,7 @@ const SCATTER = [
 export default function ClickingPage() {
   const { clicks } = useProfile()
   return (
-    <ZshShell current="/clicking" scatter={SCATTER}>
+    <ZshShell title="Clicking" current="/clicking" scatter={SCATTER}>
       <PageHero
         cmd="cd ~/clicking"
         title={<>Through the <span className="z-accent">Lens</span></>}

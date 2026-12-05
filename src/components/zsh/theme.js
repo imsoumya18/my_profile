@@ -1,7 +1,6 @@
 // Shared stylesheet for the zsh/passport theme (home + beyond pages).
 // Injected once per page via <ZshShell>.
 export const ZSH_CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
 .z-root{--bg:#fff;--surface:#f6f8fa;--ink:#1f2328;--muted:#59636e;--accent:#1a7f37;--line:#d1d9e0;
   --card:#fff;--bar:rgba(255,255,255,.82);--cell0:#ebedf0;--c1:#bad9c3;--c2:#84ba93;--c3:#4c9b63;--glass:rgba(246,248,250,.82);
   --grid:rgba(26,127,55,.07);--glow:rgba(26,127,55,.16);--on-accent:#fff;

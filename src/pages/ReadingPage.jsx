@@ -52,7 +52,7 @@ export default function ReadingPage() {
   const { reading } = useProfile()
 
   return (
-    <ZshShell current="/reading" scatter={SCATTER}>
+    <ZshShell title="Reading" current="/reading" scatter={SCATTER}>
       <PageHero
         cmd="cd ~/reading"
         title={<>The <span className="z-accent">Stacks</span></>}

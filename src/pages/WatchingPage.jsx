@@ -192,7 +192,7 @@ export default function WatchingPage() {
   const now = (watching.nowWatching || []).filter((item) => item.title)
 
   return (
-    <ZshShell current="/watching" scatter={SCATTER}>
+    <ZshShell title="Watching" current="/watching" scatter={SCATTER}>
       <PageHero
         cmd="cd ~/watching"
         title={<>Currently <span className="z-accent">Watching</span></>}
