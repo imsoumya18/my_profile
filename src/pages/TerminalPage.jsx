@@ -94,9 +94,6 @@ function IdCard({ p }) {
           >
             <GhostFace text={`${personal.name} IND ${user}`} width={180} />
           </motion.div>
-          <motion.div className="pp-sign" initial={{ clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ delay: 1.4, duration: 1.2 }}>
-            {personal.nickname}
-          </motion.div>
         </div>
         <div className="pp-fields">
           <F i={5} k="Surname" v={surname.toUpperCase()} />

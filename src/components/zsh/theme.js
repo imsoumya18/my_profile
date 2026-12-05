@@ -282,7 +282,6 @@ export const ZSH_CSS = `
 .pp-left{display:flex;flex-direction:column;gap:1cqw}
 .pp-photo{width:27cqw;aspect-ratio:35/45;overflow:hidden;background:#cfd6e2;box-shadow:0 0 0 .15cqw rgba(60,70,100,.15)}
 .pp-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(.75) contrast(1.02) sepia(.06)}
-.pp-sign{font-family:'Caveat',cursive;font-size:6.2cqw;line-height:1;color:#1a1f2e;transform:rotate(-4deg);margin:1.2cqw 0 0 1.5cqw}
 .pp-fields{position:relative;z-index:1;display:flex;flex-direction:column;gap:.95cqw;padding-top:4.2cqw}
 .pp-row{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .pp-photo-ghost{background:transparent;mix-blend-mode:multiply}
@@ -306,7 +305,6 @@ export const ZSH_CSS = `
 .z-dark .pp-v{color:#e8eef8}
 .z-dark .pp-top .pp-v{color:#b9c7e0}
 .z-dark .pp-no .pp-v{color:#f3f6fb}
-.z-dark .pp-sign{color:#dbe4f3}
 .z-dark .pp-photo{box-shadow:0 0 0 .15cqw rgba(140,170,255,.2)}
 .z-dark .pp-photo img{filter:saturate(.7) contrast(1.02) brightness(.92)}
 .z-dark .pp-photo-ghost{background:transparent;mix-blend-mode:screen}
