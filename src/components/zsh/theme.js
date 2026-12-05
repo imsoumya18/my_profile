@@ -14,7 +14,6 @@ export const ZSH_CSS = `
   background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(47,129,247,.12),transparent 70%)}
 .z-root{position:relative;transition:background-color .3s,color .3s}
 .z-root *{box-sizing:border-box}
-.z-face{position:fixed;top:-10vh;left:-22vw;width:56vw;height:100vh;z-index:0;pointer-events:none}
 .z-bar,.z-hero,.z-root main,.z-foot{position:relative;z-index:1}
 .z-bar{z-index:20}
 .z-theme{all:unset;cursor:pointer;margin-left:14px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:12px}
@@ -188,7 +187,6 @@ export const ZSH_CSS = `
 }
 @media (max-width:640px){
   .z-beyond-menu{left:auto;right:-60px}
-  .z-face{width:100vw}
   .z-name{white-space:normal}.z-stack{grid-template-columns:repeat(2,1fr)}
   .z-tabs{display:none}
   .pp{justify-self:stretch}.z-card{width:100%}.z-card-body{grid-template-columns:110px 1fr;gap:14px;padding:14px}.z-photo{width:110px;height:138px}
@@ -287,8 +285,8 @@ export const ZSH_CSS = `
 .pp-sign{font-family:'Caveat',cursive;font-size:6.2cqw;line-height:1;color:#1a1f2e;transform:rotate(-4deg);margin:1.2cqw 0 0 1.5cqw}
 .pp-fields{position:relative;z-index:1;display:flex;flex-direction:column;gap:.95cqw;padding-top:4.2cqw}
 .pp-row{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
-.pp-ghost{position:absolute;right:2.4cqw;top:2.6cqw;width:27cqw;opacity:1;pointer-events:none;mix-blend-mode:multiply}
-.pp-ghost canvas{display:block}
+.pp-photo-ghost{background:transparent;mix-blend-mode:multiply}
+.pp-photo-ghost canvas{display:block}
 .pp-mrz{position:absolute;left:0;right:0;bottom:0;padding:1.6cqw 3.6cqw 2cqw;background:rgba(255,255,255,.32);
   border-top:.15cqw solid rgba(90,110,160,.18);font-size:2.72cqw;letter-spacing:.135em;line-height:1.5;color:#1c2230;white-space:nowrap;overflow:hidden;font-weight:500}
 
@@ -311,7 +309,7 @@ export const ZSH_CSS = `
 .z-dark .pp-sign{color:#dbe4f3}
 .z-dark .pp-photo{box-shadow:0 0 0 .15cqw rgba(140,170,255,.2)}
 .z-dark .pp-photo img{filter:saturate(.7) contrast(1.02) brightness(.92)}
-.z-dark .pp-ghost{mix-blend-mode:screen;opacity:.95}
+.z-dark .pp-photo-ghost{background:transparent;mix-blend-mode:screen}
 .z-dark .pp-mrz{background:rgba(0,0,0,.22);border-top-color:rgba(140,170,255,.14);color:#dce5f3}
 
 /* ── beyond pages ── */

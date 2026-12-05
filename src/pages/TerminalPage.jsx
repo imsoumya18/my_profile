@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useProfile } from '../context/ProfileContext'
 import { R, Section, Count, useTyped, Caret, ZshShell, Footer } from '../components/zsh/kit'
-import portrait from '../assets/images/passport-photo.jpg'
-import Face3D from '../components/Face3D'
 import GhostFace from '../components/GhostFace'
 import OpenSource, { OSS_CSS, usePRs } from '../components/OpenSource'
 import { useLiveStat } from '../components/useLiveStat'
@@ -85,13 +83,16 @@ function IdCard({ p }) {
       </div>
       <div className="pp-main">
         <div className="pp-left">
+          {/* The portrait itself is the micro-text "ghost image". */}
           <motion.div
-            className="pp-photo"
+            className="pp-photo pp-photo-ghost"
+            role="img"
+            aria-label={personal.name}
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             transition={{ delay: 0.5, duration: 1.1, ease: [0.6, 0, 0.2, 1] }}
           >
-            <img src={portrait} alt={personal.name} />
+            <GhostFace text={`${personal.name} IND ${user}`} width={180} />
           </motion.div>
           <motion.div className="pp-sign" initial={{ clipPath: 'inset(0 100% 0 0)' }} animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ delay: 1.4, duration: 1.2 }}>
             {personal.nickname}
@@ -108,9 +109,6 @@ function IdCard({ p }) {
           {edu && <F i={10} k="Education" v={`${edu.shortName.toUpperCase()} · ${edu.period}`} />}
           {gh && <F i={11} k="GitHub" v={gh.handle} />}
         </div>
-        <motion.div className="pp-ghost" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 1.4 }}>
-          <GhostFace text={`${personal.name} IND ${user}`} width={180} />
-        </motion.div>
       </div>
       <div className="pp-mrz">
         <MrzLine text={mrz1} delay={1.8} />
@@ -402,15 +400,6 @@ export default function TerminalPage() {
       extraCss={OSS_CSS}
       tabs={TABS}
       active={active}
-      background={(dark) => (
-        <Face3D
-          className="z-face"
-          light={!dark}
-          color={dark ? '#56d364' : '#1a7f37'}
-          color2={dark ? '#2f81f7' : '#0969da'}
-          opacity={dark ? 0.7 : 0.45}
-        />
-      )}
     >
       <Hero p={p} />
       <main className="z-wrap">
