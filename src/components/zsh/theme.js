@@ -422,4 +422,5 @@ export const ZSH_CSS = `
 .z-file-meta{font-size:12.5px;color:var(--muted);margin-top:3px}
 .z-file-meta.z-mono{font-size:11.5px}
 .z-bench-sub{margin-top:6px}
+.z-neural{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 `

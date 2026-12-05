@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useProfile } from '../context/ProfileContext'
 import { R, Section, Count, useTyped, Caret, ZshShell, Footer } from '../components/zsh/kit'
 import GhostFace from '../components/GhostFace'
+import NeuralBackground from '../components/NeuralBackground'
 import OpenSource, { OSS_CSS, usePRs } from '../components/OpenSource'
 import { useLiveStat } from '../components/useLiveStat'
 
@@ -397,6 +398,7 @@ export default function TerminalPage() {
       extraCss={OSS_CSS}
       tabs={TABS}
       active={active}
+      background={(dark) => <NeuralBackground className="z-neural" dark={dark} />}
     >
       <Hero p={p} />
       <main className="z-wrap">
