@@ -40,7 +40,14 @@ const date = (s) => new Date(s).toLocaleDateString('en-GB', { month: 'short', ye
 
 // GitHub's own glyphs: purple merge for merged, green pull-request for
 // open — the open one pulses like a live indicator.
-function StateIcon({ state, draft }) {
+function StateIcon({ state, draft, pr }) {
+  if (state === 'committed') {
+    return (
+      <span className="oss-icon committed" title={`Landed as a commit authored by me (PR #${pr} was closed and the commit taken)`}>
+        <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" /></svg>
+      </span>
+    )
+  }
   if (state === 'merged') {
     return (
       <span className="oss-icon merged" title="Merged">
@@ -78,7 +85,7 @@ export default function OpenSource() {
       r.prs.push(p)
     })
     return Object.values(by)
-      // Open (in review) first, then merged; newest first within each.
+      // Open (in review) first, then merged PRs and landed commits; newest first.
       .map((r) => ({ ...r, prs: r.prs.sort((a, b) => (a.state === b.state ? (b.mergedAt || b.createdAt).localeCompare(a.mergedAt || a.createdAt) : a.state === 'open' ? -1 : 1)) }))
       .sort((a, b) => b.stars - a.stars || b.prs.length - a.prs.length)
   }, [prs])
@@ -87,7 +94,8 @@ export default function OpenSource() {
 
   const maxLog = Math.log10(Math.max(...repos.map((r) => r.stars), 10))
   const lines = prs.reduce((a, p) => a + p.additions + p.deletions, 0)
-  const merged = prs.filter((p) => p.state === 'merged').length
+  // A landed commit counts as merged work: it's in the project's main branch.
+  const merged = prs.filter((p) => p.state !== 'open').length
   const open = prs.length - merged
   const stars = repos.reduce((a, r) => a + r.stars, 0)
 
@@ -95,7 +103,7 @@ export default function OpenSource() {
     <>
       <div className="z-bench oss-sum">
         {[
-          ['merged_prs', merged, '', 'Merged pull requests'],
+          ['merged', merged, '', 'Merged upstream'],
           ['open_prs', open, '', 'Open, in review'],
           ['repositories', repos.length, '', 'Projects contributed to'],
           ['combined_stars', Math.round(stars / 1000), 'k', 'Stars across those projects'],
@@ -122,7 +130,7 @@ export default function OpenSource() {
                 </span>
                 {r.lang && <span className="oss-lang z-mono"><i style={{ background: LANG_COLORS[r.lang] || '#8b949e' }} />{r.lang}</span>}
                 <span className="oss-counts z-mono">
-                  {r.prs.some((p) => p.state === 'merged') && <span className="z-pill z-mono">{r.prs.filter((p) => p.state === 'merged').length} merged</span>}
+                  {r.prs.some((p) => p.state !== 'open') && <span className="z-pill z-mono">{r.prs.filter((p) => p.state !== 'open').length} merged</span>}
                   {r.prs.some((p) => p.state === 'open') && <span className="z-pill z-mono oss-pill-open">{r.prs.filter((p) => p.state === 'open').length} open</span>}
                 </span>
               </a>
@@ -130,9 +138,9 @@ export default function OpenSource() {
                 {r.prs.map((p) => (
                   <li key={p.url} className={p.state}>
                     <a href={p.url} target="_blank" rel="noreferrer">
-                      <StateIcon state={p.state} draft={p.draft} />
+                      <StateIcon state={p.state} draft={p.draft} pr={p.number} />
                       <span className="oss-t">{p.title}</span>
-                      <span className="z-mono z-muted oss-num">#{p.number}</span>
+                      <span className="z-mono z-muted oss-num">{p.state === 'committed' ? p.sha.slice(0, 7) : `#${p.number}`}</span>
                       <DiffStat add={p.additions} del={p.deletions} />
                       <span className="z-mono z-muted oss-files">{p.files} file{p.files > 1 ? 's' : ''}</span>
                       <span className="z-mono oss-date">{p.state === 'open' ? <span className="oss-live">in review</span> : <span className="z-muted">{date(p.mergedAt)}</span>}</span>
@@ -164,6 +172,8 @@ export const OSS_CSS = `
 .oss-prs a:hover{background:var(--surface)}
 .oss-icon{position:relative;display:grid;place-items:center;width:22px;height:22px}
 .oss-icon.merged{color:#a371f7}
+.oss-icon.committed{color:#58a6ff}
+.z-root:not(.z-dark) .oss-icon.committed{color:#0969da}
 .oss-icon.open{color:#3fb950}
 .oss-icon.open::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(63,185,80,.35);animation:ossPing 1.6s cubic-bezier(0,0,.2,1) infinite}
 .oss-icon.open svg{position:relative;animation:ossBlink 1.6s ease-in-out infinite}

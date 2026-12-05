@@ -333,7 +333,7 @@ function Contact({ contact }) {
 // never go stale; the admin-edited values are only the fallback.
 function withLivePRCounts(p, prs) {
   if (!prs) return p
-  const merged = prs.filter((x) => x.state === 'merged').length
+  const merged = prs.filter((x) => x.state !== 'open').length // merged PRs + landed commits
   const open = prs.length - merged
   const isPR = (label) => /merged prs/i.test(label || '')
   return {
