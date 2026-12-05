@@ -70,7 +70,7 @@ export default function NeuralBackground({ dark = true, className }) {
       yaw = t * 0.125
       const pitch = 0.22 + Math.sin(t * 0.17) * 0.07
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
-      const scale = Math.min(W, H * 1.6) * 0.125
+      const scale = Math.min(W, H * 1.6) * 0.19
       const ox = W * 0.5, oy = H * 0.52
 
       // Project every node (rotate Y then X, then simple perspective).
