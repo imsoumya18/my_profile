@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useProfile } from '../../context/ProfileContext'
 import TerminalScatter, { SCATTER_CSS } from '../TerminalScatter'
 import { ZSH_CSS } from './theme'
@@ -86,7 +86,32 @@ export function Count({ to, suffix = '' }) {
 
 // `tabs` are in-page anchors ([id, label]) on the home page; on a beyond
 // page they're routes. `current` is the active beyond route, if any.
+// tmux-style keyboard navigation: number keys jump to the matching tab —
+// sections on the home page, pages everywhere else.
+function useTabKeys(tabs, current) {
+  const navigate = useNavigate()
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      const el = e.target
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return
+      if (!/^[0-9]$/.test(e.key)) return
+      const n = Number(e.key)
+      if (current) {
+        const routes = ['/', ...BEYOND.map(([to]) => to)]
+        if (routes[n]) navigate(routes[n])
+      } else if (tabs[n]) {
+        document.getElementById(tabs[n][0])?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [tabs, current, navigate])
+}
+
 export function StatusBar({ tabs = [], active, current }) {
+  useTabKeys(tabs, current)
+  const max = current ? BEYOND.length : tabs.length - 1
   return (
     <div className="z-bar">
       <div className="z-wrap z-bar-in">
@@ -109,6 +134,7 @@ export function StatusBar({ tabs = [], active, current }) {
             ))
           )}
         </nav>
+        <span className="z-keys z-mono" title={`Press 0–${max} to jump`}><kbd>0</kbd>–<kbd>{max}</kbd></span>
         {!current && (
           <div className="z-beyond">
             <button className="z-beyond-btn" aria-haspopup="true">~/beyond ▾</button>

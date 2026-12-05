@@ -131,7 +131,10 @@ function Hero({ p }) {
           <span className="z-accent">~/{personal.nickname.toLowerCase()}</span> <span className="z-muted">$</span> {cmd}{!cmdDone && <Caret />}
         </div>
         <h1 className="z-name">{name}{cmdDone && !nameDone && <Caret />}</h1>
-        {nameDone && (
+        {/* Rendered from the start (invisible) so its space is reserved and
+            nothing below jumps when it appears; remounted on reveal so the
+            stagger animation plays then. */}
+        <div key={nameDone ? 'on' : 'off'} style={nameDone ? undefined : { visibility: 'hidden' }} aria-hidden={!nameDone || undefined}>
           <>
             <R className="z-badge z-mono"><span className="z-dot" /> Currently @ {personal.currentCompany} · {personal.location}</R>
             <div className="z-hero-grid">
@@ -156,7 +159,7 @@ function Hero({ p }) {
               <IdCard p={p} />
             </div>
           </>
-        )}
+        </div>
       </div>
     </header>
   )
@@ -386,6 +389,8 @@ export default function TerminalPage() {
       const line = window.innerHeight * 0.4
       let cur = TABS[0][0]
       TABS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < line) cur = id })
+      // At the very bottom the last section can't reach the line; it still wins.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = TABS[TABS.length - 1][0]
       setActive(cur)
     }
     onScroll()

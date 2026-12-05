@@ -420,4 +420,18 @@ export const ZSH_CSS = `
 .z-file-meta.z-mono{font-size:11.5px}
 .z-bench-sub{margin-top:6px}
 .z-neural{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+
+/* keyboard hint */
+.z-keys{order:3;margin-left:auto;font-size:11px;color:var(--faint,var(--muted));white-space:nowrap;opacity:.8}
+.z-keys kbd{font:inherit;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;margin:0 2px}
+.z-bar-in .z-beyond{order:2}
+@media (max-width:760px){.z-keys{display:none}}
+/* 404 */
+.z-nf-err{color:#f85149;margin:18px 0 28px;font-size:15px;word-break:break-all}
+.z-nf-list{display:flex;flex-direction:column;gap:6px;margin-top:28px;font-size:15px}
+.z-nf-list a{display:flex;gap:10px;align-items:baseline;width:fit-content;padding:4px 10px;margin-left:-10px;border-radius:6px}
+.z-nf-list a:hover{background:var(--surface)}
+.z-nf-list .z-muted{margin-left:14px;font-size:13px}
+.z-nf-title .z-accent{display:inline}
+.z-root .z-session{color:var(--on-accent)}
 `

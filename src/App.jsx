@@ -8,6 +8,7 @@ const TreksPage = lazy(() => import('./pages/TreksPage'))
 const ClickingPage = lazy(() => import('./pages/ClickingPage'))
 const ReadingPage = lazy(() => import('./pages/ReadingPage'))
 const WatchingPage = lazy(() => import('./pages/WatchingPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const page = (el) => <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a1220' }} />}>{el}</Suspense>
 
 // Every public page is a zsh/passport shell with its own status bar (see
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/clicking" element={page(<ClickingPage />)} />
           <Route path="/reading" element={page(<ReadingPage />)} />
           <Route path="/watching" element={page(<WatchingPage />)} />
+          <Route path="*" element={page(<NotFoundPage />)} />
         </Routes>
       </BrowserRouter>
     </ProfileProvider>
