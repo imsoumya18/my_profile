@@ -38,11 +38,11 @@
   ],
   "heroStats": [
     {
-      "n": "400+",
+      "n": "470",
       "l": "LeetCode"
     },
     {
-      "n": "9",
+      "n": "14",
       "l": "OSS Merged PRs"
     },
     {
@@ -79,7 +79,7 @@
         "icon": "GitBranch",
         "label": "Open Source",
         "value": "GitNexus (49k★) · Ivy (14.2k★) · DuckDuckGo (1.5k★)",
-        "sub": "9 merged pull requests"
+        "sub": "14 merged pull requests"
       }
     ]
   },
@@ -344,19 +344,19 @@
   "achievements": {
     "stats": [
       {
-        "value": 400,
-        "suffix": "+",
+        "value": 470,
+        "suffix": "",
         "label": "LeetCode Problems",
         "icon": "Code2"
       },
       {
-        "value": 180,
-        "suffix": "+",
+        "value": 226,
+        "suffix": "",
         "label": "GeeksForGeeks Problems",
         "icon": "BarChart2"
       },
       {
-        "value": 9,
+        "value": 14,
         "suffix": "",
         "label": "OSS Merged PRs",
         "icon": "GitMerge"
@@ -385,7 +385,7 @@
         "year": "2023–26",
         "icon": "Github",
         "title": "Open Source Contributor",
-        "description": "9 merged PRs across GitNexus (49k★), Ivy (14.2k★), DuckDuckGo Privacy Extension (1.5k★) and a LeetCode formatter extension — from cross-framework tensor ops to CI and test fixes."
+        "description": "14 merged PRs across GitNexus (49k★), Ivy (14.2k★), DuckDuckGo Privacy Extension (1.5k★) and a LeetCode formatter extension — from cross-framework tensor ops to CI and test fixes."
       }
     ]
   },

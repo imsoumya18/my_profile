@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-06",
+  "leetcode": {
+    "solved": 470,
+    "easy": 157,
+    "medium": 273,
+    "hard": 40
+  },
+  "gfg": {
+    "solved": 226,
+    "score": 647,
+    "instituteRank": 175,
+    "byDifficulty": {
+      "medium": 101,
+      "easy": 79,
+      "hard": 11,
+      "basic": 35
+    }
+  }
+}
