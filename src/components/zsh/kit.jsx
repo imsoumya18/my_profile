@@ -7,7 +7,7 @@ import { ZSH_CSS } from './theme'
 
 // Shared building blocks for the zsh/passport theme: typed command headers,
 // staggered reveal, count-up numbers, the tmux-style status bar, the
-// light/dark toggle and the page shell. Used by the home page and every
+// page shell (dark theme only). Used by the home page and every
 // "beyond" page so they all look and behave the same.
 
 // Off-terminal pages (the old "Beyond Code" menu).
@@ -82,20 +82,11 @@ export function Count({ to, suffix = '' }) {
   return <>{v}{suffix}</>
 }
 
-/* ───────────────────────── theme ───────────────────────── */
-
-export function useZshTheme() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('term-theme') || 'dark')
-  useEffect(() => { localStorage.setItem('term-theme', theme) }, [theme])
-  const dark = theme === 'dark'
-  return { dark, toggle: () => setTheme(dark ? 'light' : 'dark') }
-}
-
 /* ───────────────────────── status bar ───────────────────────── */
 
 // `tabs` are in-page anchors ([id, label]) on the home page; on a beyond
 // page they're routes. `current` is the active beyond route, if any.
-export function StatusBar({ tabs = [], active, current, dark, onToggle }) {
+export function StatusBar({ tabs = [], active, current }) {
   return (
     <div className="z-bar">
       <div className="z-wrap z-bar-in">
@@ -128,7 +119,6 @@ export function StatusBar({ tabs = [], active, current, dark, onToggle }) {
             </div>
           </div>
         )}
-        <button className="z-theme" onClick={onToggle} aria-label="Toggle theme">{dark ? '☀ light' : '☾ dark'}</button>
       </div>
     </div>
   )
@@ -155,13 +145,12 @@ export function Footer({ note }) {
 
 // Page frame: theme root + stylesheet + background scatter + status bar.
 export function ZshShell({ children, tabs, active, current, scatter, extraCss = '', background }) {
-  const { dark, toggle } = useZshTheme()
   return (
-    <div className={`z-root ${dark ? 'z-dark' : ''}`}>
+    <div className="z-root z-dark">
       <style>{ZSH_CSS + SCATTER_CSS + extraCss}</style>
       <TerminalScatter items={scatter} />
-      {typeof background === 'function' ? background(dark) : background}
-      <StatusBar tabs={tabs} active={active} current={current} dark={dark} onToggle={toggle} />
+      {typeof background === 'function' ? background(true) : background}
+      <StatusBar tabs={tabs} active={active} current={current} />
       {children}
     </div>
   )

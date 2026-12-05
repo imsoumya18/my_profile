@@ -173,16 +173,13 @@ export const OSS_CSS = `
 .oss-icon{position:relative;display:grid;place-items:center;width:22px;height:22px}
 .oss-icon.merged{color:#a371f7}
 .oss-icon.committed{color:#58a6ff}
-.z-root:not(.z-dark) .oss-icon.committed{color:#0969da}
 .oss-icon.open{color:#3fb950}
 .oss-icon.open::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(63,185,80,.35);animation:ossPing 1.6s cubic-bezier(0,0,.2,1) infinite}
 .oss-icon.open svg{position:relative;animation:ossBlink 1.6s ease-in-out infinite}
 .oss-icon.draft{color:var(--muted)}.oss-icon.draft::before{display:none}
 @keyframes ossPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.7);opacity:0}}
 @keyframes ossBlink{0%,100%{opacity:1}50%{opacity:.45}}
-.z-root:not(.z-dark) .oss-icon.merged{color:#8250df}.z-root:not(.z-dark) .oss-icon.open{color:#1a7f37}
-.oss-live{color:#3fb950}.z-root:not(.z-dark) .oss-live{color:#1a7f37}
-.oss-counts{display:flex;gap:6px}
+.oss-live{color:#3fb950}.oss-counts{display:flex;gap:6px}
 .oss-pill-open{color:#3fb950;border-color:rgba(63,185,80,.45)}
 .oss-sum{grid-template-columns:repeat(5,1fr)}
 @media (prefers-reduced-motion:reduce){.oss-icon.open::before,.oss-icon.open svg{animation:none}}
@@ -192,7 +189,6 @@ export const OSS_CSS = `
 .oss-files,.oss-date{text-align:right}
 .oss-diff{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
 .oss-diff b{color:#3fb950;font-weight:600}.oss-diff i{color:#f85149;font-style:normal}
-.z-root:not(.z-dark) .oss-diff b{color:#1a7f37}.z-root:not(.z-dark) .oss-diff i{color:#cf222e}
 .oss-blocks{display:inline-flex;gap:2px;margin-left:2px}
 .oss-blocks em{width:8px;height:8px;border-radius:1px}
 .oss-blocks em.a{background:#3fb950}.oss-blocks em.d{background:#f85149}

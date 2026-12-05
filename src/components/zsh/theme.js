@@ -16,8 +16,6 @@ export const ZSH_CSS = `
 .z-root *{box-sizing:border-box}
 .z-bar,.z-hero,.z-root main,.z-foot{position:relative;z-index:1}
 .z-bar{z-index:20}
-.z-theme{all:unset;cursor:pointer;margin-left:14px;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:12px}
-.z-theme:hover{color:var(--ink);border-color:var(--muted)}
 .z-root a{color:inherit;text-decoration:none}
 .z-wrap{max-width:1208px;margin:0 auto;padding:0 24px}
 .z-mono{font-family:var(--mono)}

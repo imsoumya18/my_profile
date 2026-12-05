@@ -82,8 +82,6 @@ export const SCATTER_CSS = `
 .ts-stamp-rect{border-radius:10px;width:118px;height:80px}
 .ts-stamp b{font-size:7.5px;letter-spacing:.24em;font-weight:500}
 .ts-stamp strong{font-size:12px;letter-spacing:.04em;margin:2px 4px;font-weight:700}
-.z-root:not(.z-dark) .ts-stamp{--stamp:#0969da}
-.z-root:not(.z-dark) .ts-glyph{opacity:.22}
 @media (max-width:1100px){.ts-layer{display:none}}
 @media (prefers-reduced-motion:reduce){.ts-float,.ts-cursor{animation:none}}
 `
