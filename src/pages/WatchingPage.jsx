@@ -11,7 +11,7 @@ function youtubeThumbnail(url) {
 }
 
 // Posters live in src/assets/images/watching/ and are referenced from
-// profile.json by filename (no extension); admin-added ones are direct URLs.
+// profile.json by filename (no extension), or given as a full URL.
 const posterModules = import.meta.glob('../assets/images/watching/*.{jpg,jpeg,png}', { eager: true, import: 'default' })
 const posters = Object.fromEntries(
   Object.entries(posterModules).map(([path, url]) => [path.match(/([^/]+)\.\w+$/)[1], url])

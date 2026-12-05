@@ -12,7 +12,7 @@ import { useLiveStat } from '../components/useLiveStat'
 // projects, milestones, contact) rendered as a zsh session with a
 // passport-style ID card. Section headers are shell commands that type
 // themselves out when scrolled into view; the content builds up underneath.
-// All content comes from the profile data (editable in /admin).
+// All content comes from src/data/profile.json.
 
 const TABS = [
   ['whoami', 'whoami'], ['about', 'about'], ['work', 'work'], ['skills', 'skills'],
@@ -330,7 +330,7 @@ function Contact({ contact }) {
 
 // Every "merged PRs" number on the page follows the live open-source data
 // (same 12-hourly GitHub sync as the Open Source section), so the counts
-// never go stale; the admin-edited values are only the fallback.
+// never go stale; the values in profile.json are only the fallback.
 function withLivePRCounts(p, prs) {
   if (!prs) return p
   const merged = prs.filter((x) => x.state !== 'open').length // merged PRs + landed commits

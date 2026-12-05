@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 // Live stats served by the site's own Netlify functions (each refreshes from
 // its source at most every 12h). Returns null while loading or when the
 // function is unavailable (e.g. plain `vite dev`) — callers then keep the
-// admin-edited value. One request per endpoint per page load.
+// value in profile.json. One request per endpoint per page load.
 const cache = {}
 function load(name) {
   if (!cache[name]) {

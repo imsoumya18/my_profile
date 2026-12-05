@@ -1,10 +1,10 @@
 import { getStore } from '@netlify/blobs'
-import { json } from './lib/auth.mjs'
+import { json } from './lib/http.mjs'
 import { fetchLeetCode } from './lib/leetcode.mjs'
 
 // GET /.netlify/functions/leetcode — solved counts, refreshed from LeetCode
 // at most every 12 hours and cached in Blobs. On failure it serves the last
-// good value; with none, it returns 502 and the page keeps the admin value.
+// good value; with none, it returns 502 and the page keeps the value in profile.json.
 
 const STORE_NAME = 'portfolio-live'
 const KEY = 'leetcode.json'

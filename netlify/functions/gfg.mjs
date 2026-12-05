@@ -1,10 +1,10 @@
 import { getStore } from '@netlify/blobs'
-import { json } from './lib/auth.mjs'
+import { json } from './lib/http.mjs'
 import { fetchGfG } from './lib/gfg.mjs'
 
 // GET /.netlify/functions/gfg — GeeksforGeeks solved counts, refreshed at
 // most every 12 hours and cached in Blobs. On failure it serves the last good
-// value; with none, it returns 502 and the page keeps the admin value.
+// value; with none, it returns 502 and the page keeps the value in profile.json.
 
 const STORE_NAME = 'portfolio-live'
 const KEY = 'gfg.json'

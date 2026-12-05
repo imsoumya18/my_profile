@@ -4,8 +4,8 @@ import { R, Section, ZshShell, PageHero, Footer } from '../components/zsh/kit'
 
 // Trek photos live in src/assets/images/treks/ and are referenced from
 // profile.json by filename (no extension) — drop a new file in that folder
-// and set `"photo": "filename"` on the trek entry to use it. Anything added
-// through the admin panel is a direct URL instead.
+// and set `"photo": "filename"` on the trek entry to use it, or give a
+// full URL instead.
 const trekPhotoModules = import.meta.glob('../assets/images/treks/*.{jpg,jpeg,png}', { eager: true, import: 'default' })
 const trekPhotos = Object.fromEntries(
   Object.entries(trekPhotoModules).map(([path, url]) => [path.match(/([^/]+)\.\w+$/)[1], url])

@@ -4,188 +4,107 @@
 
 **ML Engineer @ Qualcomm** — designing and shipping intelligent systems, one deploy at a time.
 
-[![Live Site](https://img.shields.io/badge/live-imsoumya.netlify.app-d6870f?style=for-the-badge&logo=netlify&logoColor=white)](https://imsoumya.netlify.app)
+[![Live Site](https://img.shields.io/badge/live-imsoumya.netlify.app-3fb950?style=for-the-badge&logo=netlify&logoColor=white)](https://imsoumya.netlify.app)
 
-[![React](https://img.shields.io/badge/React_18-241c10?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite_6-241c10?style=flat-square&logo=vite&logoColor=FFD62E)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-241c10?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-241c10?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![Three.js](https://img.shields.io/badge/Three.js-241c10?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
-[![GSAP](https://img.shields.io/badge/GSAP-241c10?style=flat-square&logo=greensock&logoColor=88CE02)](https://gsap.com)
-[![React Router](https://img.shields.io/badge/React_Router-241c10?style=flat-square&logo=reactrouter&logoColor=CA4245)](https://reactrouter.com)
-[![Netlify Functions](https://img.shields.io/badge/Netlify_Functions-241c10?style=flat-square&logo=netlify&logoColor=00C7B7)](https://docs.netlify.com/functions/overview/)
+[![React](https://img.shields.io/badge/React_18-0a1220?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite_6-0a1220?style=flat-square&logo=vite&logoColor=FFD62E)](https://vitejs.dev)
+[![Three.js](https://img.shields.io/badge/Three.js-0a1220?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-0a1220?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![Netlify Functions](https://img.shields.io/badge/Netlify_Functions-0a1220?style=flat-square&logo=netlify&logoColor=00C7B7)](https://docs.netlify.com/functions/overview/)
 
 </div>
 
-<br/>
-
-<img src="docs/preview.png" alt="Portfolio hero section" width="100%" />
-<img src="docs/preview-treks.png" alt="Trek roadmap page" width="100%" />
-
-<br/>
-
-## Contents
-
-- [Features](#features)
-- [Stack](#stack)
-- [Getting started](#getting-started)
-- [Editing content](#editing-content)
-- [Content admin panel](#content-admin-panel)
-- [Project structure](#project-structure)
-- [Deployment](#deployment)
-
 ## Features
 
-- **Content-driven** — every section (name, work history, skills, projects,
-  achievements, contact links, and all four "Beyond Code" hobby logs) is
-  data, not markup. Edit one JSON file, the whole site updates.
-- **Password-protected admin panel** — `/admin` is a schema-driven CMS for
-  every section of the site, backed by Netlify Functions + Netlify Blobs.
-  Add a trek, log a movie, or swap a poster from a phone, live, with no code
-  push or rebuild. See [Content admin panel](#content-admin-panel).
-- **"Beyond Code"** — four hobby pages off the main nav dropdown: `/treks`
-  (a real timeline plus a wishlist), `/clicking` (an Instagram-embed photo
-  wall), `/reading`, and `/watching` (a horizontally-scrolling filmstrip
-  reel grouped by type, with a "Now Watching" spotlight card).
-- **A notebook, not a template** — a tilted dot-grid background, hand-drawn
-  doodles, and torn-paper seams between sections run through every page,
-  not just the homepage — the trek timeline goes further still: pinned trek
-  photos hanging off the page, washi tape, hand-drawn circles.
-- **A hand-drawn ink circle that isn't fake** — the emphasis marks around key
-  numbers are generated at runtime from the actual rendered text size, so
-  short and long values each get a naturally-proportioned, slightly-different
-  loop instead of one shape stretched to fit.
-- **3D animated hero** — a lightweight neural-network canvas built directly
-  on `three.js` / `@react-three/fiber`, no heavy asset pipeline.
-- **Smooth scrolling + scroll-triggered reveals** via Lenis + GSAP
-  ScrollTrigger, layered with Framer Motion for component-level animation.
-- **Client-side routing that actually works on refresh** — every route above
-  is a real React Router route, with a Netlify redirect rule so deep links
-  don't 404 on refresh or direct visit.
-
-## Stack
-
-| | |
-|---|---|
-| **Framework** | React 18 + Vite 6 |
-| **Routing** | React Router |
-| **Styling** | Tailwind CSS |
-| **Animation** | Framer Motion, GSAP + ScrollTrigger, Lenis |
-| **3D** | Three.js via `@react-three/fiber` |
-| **Icons** | Lucide |
-| **Content backend** | Netlify Functions + Netlify Blobs (`@netlify/blobs`) |
+- **A zsh session, not a template** — every page is a terminal: a tmux-style
+  status bar, section headers that type themselves out as shell commands,
+  and content that builds up underneath. Light and dark themes.
+- **Passport data page** — the hero ID card is a printed passport page
+  (125 × 88 mm proportions) with a guilloche background, a machine-readable
+  zone and a "ghost image" of the portrait rendered as flowing micro-text.
+- **3D point-cloud profile** — a side-profile portrait turned into ~49k
+  points from a depth map (Depth Anything V2), floating behind the page.
+- **Live open-source contributions** — merged and open PRs to other people's
+  repos, weighted by repo stars and diff size, plus commits that maintainers
+  landed from closed PRs. Refreshed from GitHub automatically.
+- **Live practice counts** — LeetCode and GeeksforGeeks solved totals, with a
+  difficulty breakdown, refreshed automatically.
+- **"Beyond Code"** — `/treks` (a commit-graph timeline plus a wishlist),
+  `/clicking` (Instagram embeds), `/reading` (books as files) and
+  `/watching` (filmstrip reels by type).
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-Opens at `http://localhost:5173` (Vite picks the next free port if that one's
-taken). This is enough for UI work — it serves the bundled
-`src/data/profile.json` as a static fallback. To make it reachable from
-another device on the same network (e.g. to check on your phone):
+Plain `vite` doesn't run Netlify Functions, so the live numbers fall back to
+the values in `profile.json` and the bundled PR snapshot. To run the
+functions too:
 
 ```bash
-npm run dev -- --host
-```
-
-To also exercise the [admin panel](#content-admin-panel) and its Netlify
-Functions locally, run the Netlify CLI instead (it proxies the same Vite dev
-server on port 5173 and serves the functions alongside it on 8888):
-
-```bash
-npx netlify dev
-```
-
-That needs `ADMIN_PASSWORD` and `SESSION_SECRET` set — see
-[Content admin panel](#content-admin-panel) below.
-
-Other scripts:
-
-```bash
-npm run build     # production build to dist/
-npm run preview   # serve the production build locally
+npm run build && npx netlify serve
 ```
 
 ## Editing content
 
-Almost everything on the site — name, tagline, work history, skills, projects,
-achievements, contact links, and all four Beyond Code logs (treks, clicks,
-reading, watching) — lives in one place:
+All content lives in one file, and the site is rebuilt from it on every push:
 
 ```
 src/data/profile.json
 ```
 
-This file is the seed and offline fallback: `ProfileContext` reads live
-content from Netlify Blobs first and falls back to this bundled file if the
-Function is unreachable, so the site never breaks even if the backend hiccups.
-Editing it directly still works and is the simplest path for a one-off change
-that you're committing anyway. Images live in `src/assets/images/` and are
-referenced from there. Trek/watching photos are the one exception worth
-knowing: drop a file into the relevant `src/assets/images/<section>/` folder
-and reference it by filename (no extension) in `profile.json` — it's picked
-up automatically via `import.meta.glob`, no component code to touch. A poster
-field can also just be a pasted external URL instead of a bundled file.
+Edit it, commit, push — Netlify redeploys in about a minute. Trek photos and
+watching posters can be dropped into `src/assets/images/treks/` or
+`src/assets/images/watching/` and referenced by filename (no extension), or
+given as a full URL.
 
-## Content admin panel
+These update themselves and need no edits:
 
-`/admin` is a schema-driven CMS ([src/admin/schema.js](src/admin/schema.js))
-that renders an editor for every section of `profile.json` — text, numbers,
-images (paste a URL or upload a file), and reorderable lists — without
-touching component code or waiting on a rebuild.
+| Data | Source | Function |
+|---|---|---|
+| Open-source PRs and landed commits | GitHub API | `netlify/functions/oss.mjs` |
+| LeetCode solved | LeetCode GraphQL | `netlify/functions/leetcode.mjs` |
+| GeeksforGeeks solved | GfG profile API | `netlify/functions/gfg.mjs` |
 
-- **Auth**: a single shared password, checked against the `ADMIN_PASSWORD`
-  env var, with a signed HttpOnly session cookie (`SESSION_SECRET` env var
-  for the HMAC). No user accounts.
-- **Storage**: one JSON blob in Netlify Blobs, seeded automatically from
-  `src/data/profile.json` the first time it's read. Saves patch just the
-  edited section.
-- **Images**: uploads go to a second Blobs store and are streamed back
-  through a Function; pasted URLs work as-is. Either way the public pages
-  just see a URL string.
-
-Locally, set both env vars in a gitignored `.env` and run `npx netlify dev`
-(plain `vite` doesn't run Functions, so `/admin` won't work under it). In
-production, set them in Netlify's dashboard under Site settings →
-Environment variables.
+Each refreshes from its source at most every 12 hours and caches the result
+in Netlify Blobs. If a source is down it serves the last good value; for
+PRs, failing that, `src/data/oss-snapshot.json`; for the counts, the value
+in `profile.json`.
 
 ## Project structure
 
 ```
 src/
-  components/   Home page sections (Hero, About, Experience, Skills, ...)
-  pages/        Route-level pages — TreksPage, ClickingPage, ReadingPage,
-                WatchingPage, AdminPage
-  admin/        Schema-driven CMS: field schema + form components
-  context/      ProfileContext — fetches live content, falls back to
-                the bundled JSON
-  data/         profile.json — seed content / offline fallback
+  pages/        TerminalPage (home), TreksPage, ClickingPage, ReadingPage,
+                WatchingPage
+  components/
+    zsh/        Shared theme: status bar, typed sections, page shell, CSS
+    Face3D, GhostFace, OpenSource, TerminalScatter, InstagramEmbed, ...
+  data/         profile.json (all content), oss-snapshot.json (PR fallback)
   assets/       Images
 netlify/
-  functions/    login, logout, session, content, upload, image
-public/         Static files copied as-is (favicons, _redirects)
+  functions/    oss, leetcode, gfg (+ lib/ fetchers)
 ```
+
+The previous paper/notebook design is kept on the `classic-theme` branch and
+the `v1-classic-theme` tag.
 
 ## Deployment
 
-Deployed on Netlify at **[imsoumya.netlify.app](https://imsoumya.netlify.app)**:
+Netlify, at **[imsoumya.netlify.app](https://imsoumya.netlify.app)**:
 
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-- **Functions**: `netlify/functions` (configured in `netlify.toml`)
-- **Required env vars**: `ADMIN_PASSWORD`, `SESSION_SECRET` — set under Site
-  settings → Environment variables for the admin panel to work in production.
-- `netlify.toml` (and `public/_redirects`) handle the SPA fallback so deep
-  links like `/treks` or `/watching` don't 404 on refresh or direct visit.
-
-<br/>
+- **Build**: `npm run build` → `dist`; functions in `netlify/functions`
+- **Env var (recommended)**: `GITHUB_TOKEN` — any fine-grained token with no
+  extra permissions. It lifts GitHub's anonymous rate limit for the PR sync.
+- `netlify.toml` and `public/_redirects` handle the SPA fallback so deep
+  links like `/treks` don't 404.
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-imsoumya18-241c10?style=flat-square&logo=linkedin&logoColor=0A66C2)](https://linkedin.com/in/imsoumya18)
-[![GitHub](https://img.shields.io/badge/GitHub-imsoumya18-241c10?style=flat-square&logo=github&logoColor=white)](https://github.com/imsoumya18)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-imsoumya18-0a1220?style=flat-square&logo=linkedin&logoColor=0A66C2)](https://linkedin.com/in/imsoumya18)
+[![GitHub](https://img.shields.io/badge/GitHub-imsoumya18-0a1220?style=flat-square&logo=github&logoColor=white)](https://github.com/imsoumya18)
 
 </div>

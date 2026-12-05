@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs'
-import { json } from './lib/auth.mjs'
+import { json } from './lib/http.mjs'
 import { fetchPullRequests } from './lib/github.mjs'
 import snapshot from '../../src/data/oss-snapshot.json'
 
