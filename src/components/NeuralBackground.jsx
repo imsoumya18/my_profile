@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react'
 // Paused while the tab is hidden; a single still frame for reduced motion.
 
 const LAYERS = [4, 7, 9, 7, 3]
-const SPACING = 1.35 // between layers, in model units
+const SPACING = 1.05 // between layers, in model units
 const PASS_EVERY = 2.6 // seconds between forward passes
 const PASS_SPEED = 1.6 // layers per second
 
@@ -22,14 +22,15 @@ function build() {
   const nodes = []
   LAYERS.forEach((n, l) => {
     for (let i = 0; i < n; i++) {
-      // Each layer is a loose ring-ish column, so turning it reveals depth.
-      const a = (i / n) * Math.PI * 2 + rand() * 0.4
-      const r = 0.35 + n * 0.09
+      // Each layer is a round disc (as deep as it is tall), nodes spread
+      // through it, so the network has volume from every side.
+      const a = (i / n) * Math.PI * 2 + rand() * 0.5
+      const r = (0.45 + n * 0.12) * (0.6 + rand() * 0.4)
       nodes.push({
         layer: l,
         x: (l - (LAYERS.length - 1) / 2) * SPACING,
-        y: Math.sin(a) * r * 1.35 + (rand() - 0.5) * 0.15,
-        z: Math.cos(a) * r * 0.45 + (rand() - 0.5) * 0.15,
+        y: Math.sin(a) * r,
+        z: Math.cos(a) * r,
         glow: 0,
       })
     }
@@ -69,7 +70,7 @@ export default function NeuralBackground({ dark = true, className }) {
       yaw = t * 0.125
       const pitch = 0.22 + Math.sin(t * 0.17) * 0.07
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
-      const scale = Math.min(W, H * 1.6) * 0.13
+      const scale = Math.min(W, H * 1.6) * 0.125
       const ox = W * 0.5, oy = H * 0.52
 
       // Project every node (rotate Y then X, then simple perspective).
