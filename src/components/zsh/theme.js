@@ -276,11 +276,11 @@ export const ZSH_CSS = `
 .pp-v{font-size:2.45cqw;font-weight:600;letter-spacing:.08em;line-height:1.25;color:#1c2230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pp-top .pp-v{color:#3d4a66;font-weight:500}
 .pp-no .pp-v{font-size:3.6cqw;font-weight:700;letter-spacing:.14em;color:#14181f}
-.pp-main{position:relative;display:grid;grid-template-columns:27cqw 1fr;gap:3cqw;padding:0 4cqw;margin-top:-3.4cqw}
+.pp-main{position:relative;display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;padding:0 4cqw;margin-top:-3.4cqw;height:41.5cqw}
 .pp-left{display:flex;flex-direction:column;gap:1cqw}
-.pp-photo{width:27cqw;aspect-ratio:35/45;overflow:hidden;background:#cfd6e2;box-shadow:0 0 0 .15cqw rgba(60,70,100,.15)}
+.pp-photo{width:30cqw;aspect-ratio:35/45;overflow:hidden;background:#cfd6e2;box-shadow:0 0 0 .15cqw rgba(60,70,100,.15)}
 .pp-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(.75) contrast(1.02) sepia(.06)}
-.pp-fields{position:relative;z-index:1;display:flex;flex-direction:column;gap:.95cqw;padding-top:4.2cqw}
+.pp-fields{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:4.2cqw 0 1.2cqw}
 .pp-row{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .pp-photo-ghost{background:transparent;mix-blend-mode:multiply}
 .pp-photo-ghost canvas{display:block}
