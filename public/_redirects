@@ -1,1 +1,6 @@
+# Short link to the CV. Keep in sync with personal.links.resume in
+# src/data/profile.json (the /resume page falls back to that value).
+/resume    https://drive.google.com/file/d/1PU9ZdXpH5INcrmVol5bP-_VBilxzSaPG/view    302
+/resume/   https://drive.google.com/file/d/1PU9ZdXpH5INcrmVol5bP-_VBilxzSaPG/view    302
+
 /*    /index.html   200

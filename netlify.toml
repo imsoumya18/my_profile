@@ -10,6 +10,12 @@
   publish = "dist"
   autoLaunch = false
 
+# Short link to the CV (same target as public/_redirects).
+[[redirects]]
+  from = "/resume"
+  to = "https://drive.google.com/file/d/1PU9ZdXpH5INcrmVol5bP-_VBilxzSaPG/view"
+  status = 302
+
 # Client-side routes (React Router) need every path to fall back to
 # index.html; this must come after the (implicit) /.netlify/functions/*
 # and /api/* handling so it doesn't swallow those.

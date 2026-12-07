@@ -2,6 +2,7 @@ import { useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { ProfileProvider } from './context/ProfileContext'
 import TerminalPage from './pages/TerminalPage'
+import ResumeRedirect from './pages/ResumeRedirect'
 
 // Beyond pages are code-split so the home page loads only what it needs.
 const TreksPage = lazy(() => import('./pages/TreksPage'))
@@ -31,6 +32,7 @@ export default function App() {
         <Routes>
           <Route path="/"       element={<TerminalPage />} />
           <Route path="/terminal" element={<Navigate to="/" replace />} />
+          <Route path="/resume" element={<ResumeRedirect />} />
           <Route path="/treks"  element={page(<TreksPage />)} />
           <Route path="/clicking" element={page(<ClickingPage />)} />
           <Route path="/reading" element={page(<ReadingPage />)} />
