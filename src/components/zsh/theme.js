@@ -434,4 +434,11 @@ export const ZSH_CSS = `
 .z-nf-list .z-muted{margin-left:14px;font-size:13px}
 .z-nf-title .z-accent{display:inline}
 .z-root .z-session{color:var(--on-accent)}
+/* expandable project cards */
+.z-projs{align-items:start}
+.z-proj-d.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.z-more{all:unset;cursor:pointer;align-self:flex-start;margin-top:10px;font-size:12.5px;color:var(--accent);padding:2px 0}
+.z-more:hover{text-decoration:underline}
+.z-more:focus-visible{outline:1px solid var(--accent);outline-offset:3px;border-radius:3px}
+.z-proj .z-chips{margin-top:14px}
 `

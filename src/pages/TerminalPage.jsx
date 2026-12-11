@@ -251,28 +251,45 @@ function Skills({ skills }) {
   )
 }
 
+// Cards stay compact: the description is clamped to three lines and the
+// detail bullets are hidden until "more" is opened.
+function ProjectCard({ pr, i }) {
+  const [open, setOpen] = useState(false)
+  const hasMore = pr.details?.length > 0 || pr.description?.length > 140
+  return (
+    <R i={i} className={`z-proj ${open ? 'open' : ''}`}>
+      <div className="z-proj-top">
+        <span className="z-mono z-proj-name"><span className="z-muted">drwxr-xr-x </span>{slug(pr.title)}/</span>
+        <span className="z-pill z-mono">{pr.date}</span>
+      </div>
+      <h3 className="z-proj-t">{pr.title}</h3>
+      {pr.metric && (
+        <div className="z-metric"><span className="z-metric-v">{pr.metric.value}</span><span className="z-mono z-muted z-tiny">{pr.metric.label}</span></div>
+      )}
+      <p className={`z-body z-small z-proj-d ${open ? '' : 'clamped'}`}>{pr.description}</p>
+      {open && pr.details?.length > 0 && (
+        <motion.ul className="z-bul" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          {pr.details.map((d) => <li key={d}>{d}</li>)}
+        </motion.ul>
+      )}
+      {hasMore && (
+        <button className="z-more z-mono" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          {open ? '▾ less' : '▸ more'}
+        </button>
+      )}
+      {pr.tags?.length > 0 && <div className="z-chips">{pr.tags.map((t) => <span key={t} className="z-chip z-mono">{t}</span>)}</div>}
+      <div className="z-proj-links">
+        {pr.liveUrl && <a className="z-btn" href={pr.liveUrl} target="_blank" rel="noreferrer">Live Demo <span className="z-arrow">↗</span></a>}
+        {pr.githubUrl && <a className="z-btn" href={pr.githubUrl} target="_blank" rel="noreferrer">GitHub <span className="z-arrow">↗</span></a>}
+      </div>
+    </R>
+  )
+}
+
 function Projects({ projects }) {
   return (
     <div className="z-projs">
-      {projects.map((pr, i) => (
-        <R i={i} key={pr.title} className="z-proj">
-          <div className="z-proj-top">
-            <span className="z-mono z-proj-name"><span className="z-muted">drwxr-xr-x </span>{slug(pr.title)}/</span>
-            <span className="z-pill z-mono">{pr.date}</span>
-          </div>
-          <h3 className="z-proj-t">{pr.title}</h3>
-          {pr.metric && (
-            <div className="z-metric"><span className="z-metric-v">{pr.metric.value}</span><span className="z-mono z-muted z-tiny">{pr.metric.label}</span></div>
-          )}
-          <p className="z-body z-small">{pr.description}</p>
-          {pr.details?.length > 0 && <ul className="z-bul">{pr.details.map((d) => <li key={d}>{d}</li>)}</ul>}
-          {pr.tags?.length > 0 && <div className="z-chips">{pr.tags.map((t) => <span key={t} className="z-chip z-mono">{t}</span>)}</div>}
-          <div className="z-proj-links">
-            {pr.liveUrl && <a className="z-btn" href={pr.liveUrl} target="_blank" rel="noreferrer">Live Demo <span className="z-arrow">↗</span></a>}
-            {pr.githubUrl && <a className="z-btn" href={pr.githubUrl} target="_blank" rel="noreferrer">GitHub <span className="z-arrow">↗</span></a>}
-          </div>
-        </R>
-      ))}
+      {projects.map((pr, i) => <ProjectCard key={pr.title} pr={pr} i={i} />)}
     </div>
   )
 }
