@@ -1,6 +1,10 @@
 // Fetches a user's contributions to repositories they don't own:
 //   - merged pull requests          (state 'merged')
 //   - open pull requests            (state 'open')
+//   - co-authored commits: maintainers squash or re-land the change as
+//     their own commit and credit the user with a "Co-authored-by:" trailer
+//     (state 'committed', coauthored: true). Found by GitHub commit search,
+//     which covers repositories' default branches.
 //   - "landed commits": PRs the maintainers closed without merging but whose
 //     change still landed on the default branch as a commit authored by the
 //     user, often under the maintainer's own PR number (state 'committed').
@@ -18,10 +22,17 @@ function headers(token) {
   return h
 }
 
-async function get(url, token) {
-  const res = await fetch(url, { headers: headers(token) })
-  if (!res.ok) throw new Error(`GitHub ${res.status} for ${url}`)
-  return res.json()
+// Retries briefly on rate limiting (403/429) and server errors, so one
+// throttled request doesn't silently drop items from the result.
+async function get(url, token, tries = 3) {
+  for (let i = 0; ; i++) {
+    const res = await fetch(url, { headers: headers(token) })
+    if (res.ok) return res.json()
+    const retryable = res.status === 403 || res.status === 429 || res.status >= 500
+    if (!retryable || i >= tries - 1) throw new Error(`GitHub ${res.status} for ${url}`)
+    const wait = Number(res.headers.get('retry-after')) * 1000 || 1500 * (i + 1)
+    await new Promise((r) => setTimeout(r, Math.min(wait, 5000)))
+  }
 }
 
 async function search(user, qualifier, token) {
@@ -75,6 +86,43 @@ async function landedCommits(user, closedPRs, mergedPRs, token) {
   return out
 }
 
+async function coauthoredCommits(user, names, token, skipShas) {
+  const seen = new Set(skipShas)
+  const out = []
+  const repoCache = {}
+  for (const name of names) {
+    const q = encodeURIComponent(`"Co-authored-by: ${name}"`)
+    let items = []
+    try {
+      items = (await get(`${API}/search/commits?q=${q}&per_page=100&sort=committer-date`, token)).items || []
+    } catch { continue }
+    for (const it of items) {
+      const repo = it.repository.full_name
+      if (seen.has(it.sha) || repo.split('/')[0].toLowerCase() === user.toLowerCase()) continue
+      if (it.author?.login?.toLowerCase() === user.toLowerCase()) continue // authored: counted elsewhere
+      seen.add(it.sha)
+      const [d, r] = await Promise.all([
+        get(it.url, token),
+        repoCache[repo] ||= get(`${API}/repos/${repo}`, token),
+      ])
+      const msg = it.commit.message
+      const prRef = msg.split('\n')[0].match(/\(#(\d+)\)\s*$/)
+      out.push({
+        repo, number: prRef ? Number(prRef[1]) : null, sha: it.sha,
+        title: msg.split('\n')[0].replace(/\s*\(#\d+\)\s*$/, ''),
+        url: it.html_url, state: 'committed', coauthored: true, draft: false,
+        createdAt: it.commit.author.date, mergedAt: it.commit.committer?.date || it.commit.author.date,
+        additions: d.stats?.additions ?? 0, deletions: d.stats?.deletions ?? 0, files: d.files?.length ?? 0,
+        stars: r.stargazers_count, repoUrl: r.html_url, lang: r.language,
+      })
+    }
+  }
+  return out
+}
+
+// Names the user may appear under in Co-authored-by trailers.
+const COAUTHOR_NAMES = (user) => [user, 'Soumyadeep Biswas']
+
 export async function fetchPullRequests(user, token) {
   const [mergedItems, openItems, closedItems] = await Promise.all([
     search(user, 'is:merged', token), search(user, 'is:open', token), search(user, 'is:closed is:unmerged', token),
@@ -94,5 +142,6 @@ export async function fetchPullRequests(user, token) {
 
   const closed = closedRaw.filter((p) => !p.merged_at)
   const landed = await landedCommits(user, closed, prs.filter((p) => p.state === 'merged'), token)
-  return [...prs, ...landed]
+  const coauthored = await coauthoredCommits(user, COAUTHOR_NAMES(user), token, landed.map((l) => l.sha))
+  return [...prs, ...landed, ...coauthored]
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { R, Count } from './zsh/kit'
 import snapshot from '../data/oss-snapshot.json'
+import { liveFetch, ownerToken, forgetOwnerToken, markFreshReload, clearFreshFlag } from './ownerRefresh'
 
 // Merged and open pull requests to other people's repositories. The data
 // comes from the site's own /.netlify/functions/oss, which checks GitHub at
@@ -16,7 +17,7 @@ const LANG_COLORS = { Python: '#3572A5', TypeScript: '#3178c6', JavaScript: '#f1
 let prsPromise = null
 function loadPRs() {
   if (!prsPromise) {
-    prsPromise = fetch('/.netlify/functions/oss')
+    prsPromise = liveFetch('/.netlify/functions/oss')
       .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : Promise.reject()))
       .then((d) => (Array.isArray(d.prs) ? d.prs : Promise.reject()))
       .catch(() => snapshot.prs)
@@ -40,10 +41,12 @@ const date = (s) => new Date(s).toLocaleDateString('en-GB', { month: 'short', ye
 
 // GitHub's own glyphs: purple merge for merged, green pull-request for
 // open — the open one pulses like a live indicator.
-function StateIcon({ state, draft, pr }) {
+function StateIcon({ state, draft, pr, coauthored }) {
   if (state === 'committed') {
     return (
-      <span className="oss-icon committed" title={`Landed as a commit authored by me (PR #${pr} was closed and the commit taken)`}>
+      <span className="oss-icon committed" title={coauthored
+        ? `Co-authored commit: the maintainers landed it as their own${pr ? ` (#${pr})` : ''} with me credited as co-author`
+        : `Landed as a commit authored by me (PR #${pr} was closed and the commit taken)`}>
         <svg viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" /></svg>
       </span>
     )
@@ -74,6 +77,30 @@ function DiffStat({ add, del }) {
   )
 }
 
+// Shown only in the owner's browser (see ownerRefresh.js).
+function OwnerRefresh() {
+  const [token] = useState(ownerToken)
+  const [state, setState] = useState('idle') // idle | busy | error
+  useEffect(() => { clearFreshFlag() }, [])
+  if (!token) return null
+  const run = async () => {
+    setState('busy')
+    try {
+      const r = await fetch(`/.netlify/functions/refresh?token=${encodeURIComponent(token)}`, { cache: 'no-store' })
+      if (r.status === 403) { forgetOwnerToken(); setState('error'); return }
+      if (!r.ok) throw new Error(String(r.status))
+      markFreshReload()
+      window.location.reload()
+    } catch { setState('error') }
+  }
+  return (
+    <div className="oss-owner z-mono">
+      <button onClick={run} disabled={state === 'busy'}>{state === 'busy' ? '↻ refreshing…' : '↻ refresh data'}</button>
+      {state === 'error' && <span className="oss-owner-err">refresh failed — token wrong or a source is down</span>}
+    </div>
+  )
+}
+
 export default function OpenSource() {
   const prs = usePRs()
 
@@ -101,6 +128,7 @@ export default function OpenSource() {
 
   return (
     <>
+      <OwnerRefresh />
       <div className="z-bench oss-sum">
         {[
           ['merged', merged, '', 'Merged upstream'],
@@ -138,7 +166,7 @@ export default function OpenSource() {
                 {r.prs.map((p) => (
                   <li key={p.url} className={p.state}>
                     <a href={p.url} target="_blank" rel="noreferrer">
-                      <StateIcon state={p.state} draft={p.draft} pr={p.number} />
+                      <StateIcon state={p.state} draft={p.draft} pr={p.number} coauthored={p.coauthored} />
                       <span className="oss-t">{p.title}</span>
                       <span className="z-mono z-muted oss-num">{p.state === 'committed' ? p.sha.slice(0, 7) : `#${p.number}`}</span>
                       <DiffStat add={p.additions} del={p.deletions} />
@@ -158,6 +186,11 @@ export default function OpenSource() {
 
 export const OSS_CSS = `
 .oss-sum{margin-bottom:48px}
+.oss-owner{display:flex;align-items:center;gap:14px;margin:-12px 0 24px;font-size:12.5px}
+.oss-owner button{all:unset;cursor:pointer;padding:5px 12px;border:1px solid var(--line);border-radius:6px;color:var(--accent);background:var(--glass)}
+.oss-owner button:hover{border-color:var(--accent)}
+.oss-owner button:disabled{opacity:.6;cursor:progress}
+.oss-owner-err{color:#f85149}
 .oss-repos{display:flex;flex-direction:column;gap:16px}
 .oss-repo{border:1px solid var(--line);border-radius:12px;background:var(--glass);backdrop-filter:blur(6px);overflow:hidden}
 .oss-head{display:flex;align-items:center;gap:20px;padding:16px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}

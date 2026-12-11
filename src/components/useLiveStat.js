@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import snapshot from '../data/stats-snapshot.json'
+import { liveFetch } from './ownerRefresh'
 
 // Live stats served by the site's own Netlify functions (each refreshes from
 // its source at most every 12h). If the function is unavailable (plain
@@ -9,7 +10,7 @@ import snapshot from '../data/stats-snapshot.json'
 const cache = {}
 function load(name) {
   if (!cache[name]) {
-    cache[name] = fetch(`/.netlify/functions/${name}`)
+    cache[name] = liveFetch(`/.netlify/functions/${name}`)
       .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null))
       .then((d) => (d && Number.isFinite(d.solved) ? d : null))
       .catch(() => null)
